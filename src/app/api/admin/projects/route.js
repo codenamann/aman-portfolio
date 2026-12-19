@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { requireAdminAuth } from "@/lib/auth/guard";
 import { getProjects } from "@/services/projects/getProjects";
 import { createProject } from "@/services/projects/createProject";
@@ -48,6 +49,13 @@ export async function POST(request) {
 
     const body = await request.json().catch(() => ({}));
     const result = await createProject(body, user.email);
+
+    revalidatePath("/");
+    revalidatePath("/projects");
+    revalidatePath("/admin");
+    revalidatePath("/admin/projects");
+    revalidatePath("/admin/featured");
+    revalidatePath("/admin/showcase");
 
     return NextResponse.json(
       {

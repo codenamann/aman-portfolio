@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { requireAdminAuth } from "@/lib/auth/guard";
 import { getFeaturedProjects } from "@/services/projects/getFeaturedProjects";
 import {
@@ -65,6 +66,12 @@ export async function PUT(request) {
         user.email
       );
 
+      revalidatePath("/");
+      revalidatePath("/projects");
+      revalidatePath("/admin");
+      revalidatePath("/admin/featured");
+      revalidatePath("/admin/projects");
+
       return NextResponse.json({
         success: true,
         message: `Updated featured ${validated.format} projects order successfully`,
@@ -79,6 +86,12 @@ export async function PUT(request) {
         body.featured,
         user.email
       );
+
+      revalidatePath("/");
+      revalidatePath("/projects");
+      revalidatePath("/admin");
+      revalidatePath("/admin/featured");
+      revalidatePath("/admin/projects");
 
       return NextResponse.json({
         success: true,

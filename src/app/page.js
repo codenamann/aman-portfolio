@@ -31,6 +31,8 @@ const Footer = dynamic(() => import("@/components/contact/Footer"), {
   loading: () => <div className="w-full min-h-[260px] bg-background" />,
 });
 
+export const revalidate = 60;
+
 export default async function Home() {
   let shortForm = [];
   let longForm = [];

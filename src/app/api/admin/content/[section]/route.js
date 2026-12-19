@@ -56,6 +56,7 @@ export async function PUT(request, context) {
     const result = await updateContent(section, body, user.email);
 
     revalidatePath("/");
+    revalidatePath("/projects");
     revalidatePath("/admin/content");
 
     return NextResponse.json({
@@ -87,6 +88,7 @@ export async function PATCH(request, context) {
     const result = await patchContent(section, body, user.email);
 
     revalidatePath("/");
+    revalidatePath("/projects");
     revalidatePath("/admin/content");
 
     return NextResponse.json({

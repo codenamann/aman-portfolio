@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { requireAdminAuth } from "@/lib/auth/guard";
 import { getProjectById } from "@/services/projects/getProjectById";
 import { updateProject } from "@/services/projects/updateProject";
@@ -45,6 +46,13 @@ export async function PUT(request, context) {
 
     const result = await updateProject(id, body, user.email);
 
+    revalidatePath("/");
+    revalidatePath("/projects");
+    revalidatePath("/admin");
+    revalidatePath("/admin/projects");
+    revalidatePath("/admin/featured");
+    revalidatePath("/admin/showcase");
+
     return NextResponse.json({
       success: true,
       project: result.project,
@@ -68,6 +76,13 @@ export async function DELETE(request, context) {
 
     const { id } = await context.params;
     await deleteProject(id);
+
+    revalidatePath("/");
+    revalidatePath("/projects");
+    revalidatePath("/admin");
+    revalidatePath("/admin/projects");
+    revalidatePath("/admin/featured");
+    revalidatePath("/admin/showcase");
 
     return NextResponse.json({
       success: true,
