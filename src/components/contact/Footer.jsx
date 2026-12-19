@@ -108,7 +108,7 @@ export default function Footer({ profile, className = "" }) {
     <footer
       ref={footerRef}
       id="contact"
-      className={`w-full bg-background border-t border-border flex justify-center section-py section-px`}
+      className={`w-full bg-background border-t border-border flex justify-center pt-[var(--section-py)] pb-24 sm:pb-32 section-px`}
     >
       <div className={`section-container flex flex-col ${className}`}>
         {/* ── Main Headline with Vertical Rotating Word (Static in code) ── */}
@@ -142,6 +142,38 @@ export default function Footer({ profile, className = "" }) {
           text={FOOTER_STATIC_CONFIG.closingText}
           className="mt-12"
         />
+
+        {/* ── Quiet Closing Colophon (Developer Credit) ──────────────────── */}
+        <div className="mt-10 pt-5 border-t border-white/[0.07] flex items-center justify-center sm:justify-between gap-3">
+          <p className="text-[11px] sm:text-xs text-zinc-500 font-normal text-center sm:text-left tracking-wide">
+            Built &amp; engineered by{" "}
+            <a
+              href="https://codenaman.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-300 font-medium hover:text-accent transition-colors underline decoration-zinc-700 hover:decoration-accent underline-offset-4"
+            >
+              Naman Tiwari
+            </a>
+            <span className="mx-1.5 text-zinc-700" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="https://codenaman.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-400 hover:text-accent transition-colors inline-flex items-center gap-1 group"
+            >
+              <span>codenaman.vercel.app</span>
+              <span
+                aria-hidden="true"
+                className="text-[10px] text-zinc-600 group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+              >
+                ↗
+              </span>
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
