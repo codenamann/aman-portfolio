@@ -83,6 +83,7 @@ export const creativeToolsContentSchema = z.object({
  * Rating is an optional number without default 5.
  */
 export const testimonialsContentSchema = z.object({
+  showTestimonials: z.boolean().optional(),
   testimonials: z
     .array(
       z.object({
@@ -103,6 +104,7 @@ export const testimonialsContentSchema = z.object({
  * 6. Viewer Reactions Schema
  */
 export const viewerReactionsContentSchema = z.object({
+  showViewerReactions: z.boolean().optional(),
   reactions: z
     .array(
       z.object({
@@ -212,5 +214,33 @@ export function validateContentSection(section, data) {
       return quoteContentSchema.parse(data);
     default:
       return genericSectionSchema.parse(data);
+  }
+}
+
+const testimonialsTogglePatchSchema = z
+  .object({
+    showTestimonials: z.boolean(),
+  })
+  .strict();
+
+const viewerReactionsTogglePatchSchema = z
+  .object({
+    showViewerReactions: z.boolean(),
+  })
+  .strict();
+
+/**
+ * Validates partial updates for supported content section toggles.
+ * @param {string} section
+ * @param {Object} data
+ */
+export function validateContentPatch(section, data) {
+  switch (section) {
+    case CONTENT_SECTIONS.TESTIMONIALS:
+      return testimonialsTogglePatchSchema.parse(data);
+    case CONTENT_SECTIONS.VIEWER_REACTIONS:
+      return viewerReactionsTogglePatchSchema.parse(data);
+    default:
+      throw new Error(`Partial updates are not supported for content section '${section}'.`);
   }
 }

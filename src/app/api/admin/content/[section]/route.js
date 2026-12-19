@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { requireAdminAuth } from "@/lib/auth/guard";
 import { getContent } from "@/services/content/getContent";
-import { updateContent } from "@/services/content/updateContent";
+import { updateContent, patchContent } from "@/services/content/updateContent";
 import { SUPPORTED_CONTENT_SECTIONS } from "@/lib/constants/limits";
 
 /**
@@ -54,6 +55,9 @@ export async function PUT(request, context) {
 
     const result = await updateContent(section, body, user.email);
 
+    revalidatePath("/");
+    revalidatePath("/admin/content");
+
     return NextResponse.json({
       success: true,
       message: `Content section '${section}' updated successfully`,
@@ -61,6 +65,37 @@ export async function PUT(request, context) {
     });
   } catch (err) {
     console.error("[Admin Content PUT Error]", err);
+    return NextResponse.json(
+      { success: false, error: err.message },
+      { status: 400 }
+    );
+  }
+}
+
+/**
+ * PATCH /api/admin/content/[section]
+ * Instant partial updates (e.g. rail visibility toggles) without overwriting full section data.
+ */
+export async function PATCH(request, context) {
+  try {
+    const { errorResponse, user } = await requireAdminAuth();
+    if (errorResponse) return errorResponse;
+
+    const { section } = await context.params;
+    const body = await request.json().catch(() => ({}));
+
+    const result = await patchContent(section, body, user.email);
+
+    revalidatePath("/");
+    revalidatePath("/admin/content");
+
+    return NextResponse.json({
+      success: true,
+      message: `Content section '${section}' updated successfully`,
+      ...result,
+    });
+  } catch (err) {
+    console.error("[Admin Content PATCH Error]", err);
     return NextResponse.json(
       { success: false, error: err.message },
       { status: 400 }

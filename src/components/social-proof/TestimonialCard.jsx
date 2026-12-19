@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 
 /**
  * Reusable TestimonialCard with accent color fill and white typography transition on hover
@@ -9,7 +10,10 @@ export default function TestimonialCard({ testimonial, className = "" }) {
 
   return (
     <div
-      className={`group w-64 sm:w-64 md:w-86 h-60 sm:h-64 md:h-60 rounded-3xl bg-[#161618] hover:bg-accent border border-border/80 hover:border-transparent p-5 flex flex-col justify-between shrink-0 shadow-xl select-none cursor-pointer transition-all duration-300 ease-out ${className}`}
+      className={cn(
+        "group w-64 sm:w-64 md:w-86 h-60 sm:h-64 md:h-60 rounded-3xl bg-[#161618] hover:bg-accent border border-border/80 hover:border-transparent p-5 flex flex-col justify-between shrink-0 shadow-xl select-none cursor-pointer transition-all duration-300 ease-out",
+        className
+      )}
     >
       {/* ── Top Area: Quote Icon & Text ─────────────────────────────────── */}
       <div className="flex flex-col">

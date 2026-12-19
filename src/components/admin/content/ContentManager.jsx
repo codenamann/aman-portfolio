@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Save, Loader2, Database, AlertCircle } from "lucide-react";
+import { Save, Loader2, AlertCircle } from "lucide-react";
 import { useAdminToast } from "@/components/admin/ui/AdminToastProvider";
 import dynamic from "next/dynamic";
 import { CONTENT_SECTIONS } from "@/lib/constants/limits";
@@ -51,9 +51,14 @@ export default function ContentManager({ section, initialData }) {
   const [loading, setLoading] = useState(false);
 
   const isConfigured = Boolean(initialData && Object.keys(initialData).length > 0 && initialData._source !== "fallback");
+  const isInstantSaveSection =
+    section === CONTENT_SECTIONS.TESTIMONIALS ||
+    section === CONTENT_SECTIONS.VIEWER_REACTIONS ||
+    section === CONTENT_SECTIONS.SERVICES;
 
   const handleSave = async (e) => {
     e.preventDefault();
+    if (isInstantSaveSection) return;
     try {
       setLoading(true);
 
@@ -102,9 +107,9 @@ export default function ContentManager({ section, initialData }) {
   };
 
   return (
-    <form onSubmit={handleSave} className="space-y-6 max-w-4xl min-w-0">
-      {/* ── Status Banner: Configured vs Not Configured in DB ── */}
-      {!isConfigured ? (
+    <form onSubmit={handleSave} className="space-y-6 w-full min-w-0">
+      {/* ── Status Banner: Only show warning when document does not exist in DB ── */}
+      {!isConfigured && (
         <div className="p-3.5 sm:p-4 rounded-xl bg-[#1c1c1f] border border-[#2a2a2e] flex items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2.5 text-[#e5e5e7]">
             <AlertCircle size={16} className="text-amber-400 shrink-0" />
@@ -116,36 +121,28 @@ export default function ContentManager({ section, initialData }) {
             Unsaved
           </span>
         </div>
-      ) : (
-        <div className="p-3 rounded-xl bg-[#131315] border border-[#222225] flex items-center justify-between text-xs text-[#8e8e93]">
-          <div className="flex items-center gap-2">
-            <Database size={14} className="text-emerald-400 shrink-0" />
-            <span>Document connected to Firestore: <code className="text-[#a1a1a6] font-mono">content/{section}</code></span>
-          </div>
-          <span className="px-2 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 font-mono text-[10px] uppercase font-semibold">
-            Active in DB
-          </span>
-        </div>
       )}
 
       {/* Dynamic Bespoke Sub-Editor */}
       {renderEditor()}
 
-      {/* Save Button Action */}
-      <div className="flex items-center justify-end pt-3 border-t border-[#262628]">
-        <button
-          type="submit"
-          disabled={loading}
-          className="min-h-[44px] px-6 py-2 bg-[#e90c47] hover:bg-[#d00a3e] active:bg-[#ba0938] text-white font-semibold text-xs rounded-lg transition flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {loading ? (
-            <Loader2 size={16} className="animate-spin" />
-          ) : (
-            <Save size={15} />
-          )}
-          <span>Save {section} Content</span>
-        </button>
-      </div>
+      {/* Save Button Action (hidden for sections with instant per-item persistence) */}
+      {!isInstantSaveSection && (
+        <div className="flex items-center justify-end pt-3 border-t border-[#262628]">
+          <button
+            type="submit"
+            disabled={loading}
+            className="min-h-[44px] px-6 py-2 bg-[#e90c47] hover:bg-[#d00a3e] active:bg-[#ba0938] text-white font-semibold text-xs rounded-lg transition flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {loading ? (
+              <Loader2 size={16} className="animate-spin" />
+            ) : (
+              <Save size={15} />
+            )}
+            <span>Save {section} Content</span>
+          </button>
+        </div>
+      )}
     </form>
   );
 }

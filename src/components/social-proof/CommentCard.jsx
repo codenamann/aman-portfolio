@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 
 /**
  * Reusable CommentCard component with accent glow / fill transition on hover
@@ -9,7 +10,10 @@ export default function CommentCard({ comment, className = "" }) {
 
   return (
     <div
-      className={`group w-[290px] sm:w-[340px] rounded-2xl bg-[#1c1c1f] hover:bg-accent border border-[#2e2e33] hover:border-transparent px-4 py-3 sm:px-5 sm:py-3.5 flex items-start gap-3 shrink-0 select-none cursor-pointer shadow-md transition-all duration-300 ease-out ${className}`}
+      className={cn(
+        "group w-[290px] sm:w-[340px] rounded-2xl bg-[#1c1c1f] hover:bg-accent border border-[#2e2e33] hover:border-transparent px-4 py-3 sm:px-5 sm:py-3.5 flex items-start gap-3 shrink-0 select-none cursor-pointer shadow-md transition-all duration-300 ease-out",
+        className
+      )}
     >
       {/* ── User Avatar ──────────────────────────────────────────────────── */}
       {comment.avatar && (

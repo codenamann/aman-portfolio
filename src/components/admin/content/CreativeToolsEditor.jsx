@@ -4,20 +4,20 @@ import { Check } from "lucide-react";
 import { getToolLogo } from "@/lib/logos";
 
 const AVAILABLE_TOOLS = [
-  { id: "premiere-pro", name: "Adobe Premiere Pro", category: "Editing" },
-  { id: "after-effects", name: "Adobe After Effects", category: "Motion & VFX" },
-  { id: "davinci-resolve", name: "DaVinci Resolve", category: "Color & Post" },
-  { id: "photoshop", name: "Adobe Photoshop", category: "Design" },
-  { id: "illustrator", name: "Adobe Illustrator", category: "Vector" },
-  { id: "blender", name: "Blender 3D", category: "3D & CGI" },
-  { id: "figma", name: "Figma", category: "UI/UX" },
-  { id: "framer", name: "Framer", category: "Interactive" },
-  { id: "canva", name: "Canva", category: "Graphics" },
-  { id: "capcut", name: "CapCut", category: "Fast Edit" },
-  { id: "notion", name: "Notion", category: "Workflow" },
-  { id: "chatgpt", name: "ChatGPT / OpenAI", category: "AI & Scripting" },
-  { id: "claude", name: "Claude AI", category: "AI & Research" },
-  { id: "midjourney", name: "Midjourney", category: "Generative AI" },
+  { id: "premiere-pro", name: "Adobe Premiere Pro", category: "Editing", color: "#9999FF" },
+  { id: "after-effects", name: "Adobe After Effects", category: "Motion & VFX", color: "#B59CFF" },
+  { id: "davinci-resolve", name: "DaVinci Resolve", category: "Color & Post", color: "#4FA8FF" },
+  { id: "photoshop", name: "Adobe Photoshop", category: "Design", color: "#31A8FF" },
+  { id: "illustrator", name: "Adobe Illustrator", category: "Vector", color: "#FF9A00" },
+  { id: "blender", name: "Blender 3D", category: "3D & CGI", color: "#EA7600" },
+  { id: "figma", name: "Figma", category: "UI/UX", color: "#F24E1E" },
+  { id: "framer", name: "Framer", category: "Interactive", color: "#00AAFF" },
+  { id: "canva", name: "Canva", category: "Graphics", color: "#00C4CC" },
+  { id: "capcut", name: "CapCut", category: "Fast Edit", color: "#F4F4F5" },
+  { id: "notion", name: "Notion", category: "Workflow", color: "#F4F4F5" },
+  { id: "chatgpt", name: "ChatGPT / OpenAI", category: "AI & Scripting", color: "#10A37F" },
+  { id: "claude", name: "Claude AI", category: "AI & Research", color: "#D97757" },
+  { id: "midjourney", name: "Midjourney", category: "Generative AI", color: "#F4F4F5" },
 ];
 
 /**
@@ -87,55 +87,69 @@ export default function CreativeToolsEditor({ data = {}, onChange }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
+        <div className="flex flex-wrap gap-2.5 pt-2">
           {AVAILABLE_TOOLS.map((tool) => {
             const isEnabled = enabledTools.includes(tool.id);
             const logoPath = getToolLogo(tool.id);
 
             return (
-              <div
+              <button
                 key={tool.id}
+                type="button"
+                aria-pressed={isEnabled}
                 onClick={() => handleToggleTool(tool.id)}
-                className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer select-none transition ${
+                className={`inline-flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-xl border cursor-pointer select-none text-left transition-all duration-150 active:translate-y-[0.5px] focus:outline-hidden focus-visible:ring-1 focus-visible:ring-white/25 ${
                   isEnabled
-                    ? "bg-[#e90c47]/10 border-[#e90c47]/40 text-white shadow-xs"
-                    : "bg-[#1a1a1e] border-[#2b2b30] text-white/60 hover:bg-[#202024] hover:text-white/80"
+                    ? "bg-[#222227] border-[#34343c] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.10),0_3px_10px_-2px_rgba(0,0,0,0.65),0_1px_2px_rgba(0,0,0,0.45)]"
+                    : "bg-[#18181b] border-[#25252a] text-white/55 hover:bg-[#1e1e23] hover:border-[#303037] hover:text-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]"
                 }`}
               >
                 {/* Checkbox indicator */}
                 <div
-                  className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition ${
+                  className={`w-4 h-4 rounded-[5px] flex items-center justify-center shrink-0 transition-all duration-150 ${
                     isEnabled
-                      ? "bg-[#e90c47] text-white"
-                      : "border border-white/20 bg-transparent"
+                      ? "bg-[#e90c47] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_1px_2px_rgba(0,0,0,0.35)]"
+                      : "border border-white/20 bg-black/25 shadow-[inset_0_1px_2px_rgba(0,0,0,0.45)]"
                   }`}
                 >
-                  {isEnabled && <Check size={13} strokeWidth={3} />}
+                  {isEnabled && <Check size={11} strokeWidth={3} />}
                 </div>
 
-                {/* Real SVG Logo Icon */}
+                {/* Real SVG Logo Icon via mask-image for crisp brand color on dark */}
                 {logoPath ? (
-                  <div className="w-6 h-6 shrink-0 relative flex items-center justify-center">
-                    <img
-                      src={logoPath}
-                      alt={tool.name}
-                      className="w-5 h-5 object-contain"
+                  <div className="w-5 h-5 shrink-0 flex items-center justify-center">
+                    <span
+                      className="inline-block w-4 h-4 transition-colors duration-150"
+                      style={{
+                        backgroundColor: isEnabled
+                          ? tool.color
+                          : "rgba(244, 244, 245, 0.45)",
+                        maskImage: `url(${logoPath})`,
+                        WebkitMaskImage: `url(${logoPath})`,
+                        maskRepeat: "no-repeat",
+                        WebkitMaskRepeat: "no-repeat",
+                        maskPosition: "center",
+                        WebkitMaskPosition: "center",
+                        maskSize: "contain",
+                        WebkitMaskSize: "contain",
+                      }}
+                      aria-hidden="true"
                     />
                   </div>
                 ) : (
-                  <div className="w-6 h-6 rounded-md bg-white/10 shrink-0" />
+                  <div className="w-5 h-5 rounded-md bg-white/10 shrink-0" />
                 )}
 
                 {/* Tool Name & Category */}
-                <div className="min-w-0 flex-1">
-                  <div className="text-xs font-semibold truncate leading-tight">
+                <div className="min-w-0">
+                  <div className="text-xs font-medium whitespace-nowrap leading-tight">
                     {tool.name}
                   </div>
-                  <div className="text-[10px] text-white/40 truncate mt-0.5">
+                  <div className="text-[10px] text-white/40 whitespace-nowrap leading-tight mt-0.5">
                     {tool.category}
                   </div>
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>

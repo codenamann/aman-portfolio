@@ -29,11 +29,16 @@ export default function Testimonials({
   const activeReactions = reactionsData?.reactions || [];
   const activeSocialProof = socialProofData || null;
 
-  // Display toggles from config or default to true
+  // Display toggles from each section doc (with legacy configData fallback), defaulting to true
+  const showTestimonialsToggle =
+    testimonialsData?.showTestimonials ?? configData?.showTestimonials;
+  const showReactionsToggle =
+    reactionsData?.showViewerReactions ?? configData?.showViewerReactions;
+
   const showTestimonialsRail =
-    configData?.showTestimonials !== false && activeTestimonials.length > 0;
+    showTestimonialsToggle !== false && activeTestimonials.length > 0;
   const showReactionsRail =
-    configData?.showViewerReactions !== false && activeReactions.length > 0;
+    showReactionsToggle !== false && activeReactions.length > 0;
 
   const [isRolling, setIsRolling] = useState(false);
   const containerRef = useRef(null);
